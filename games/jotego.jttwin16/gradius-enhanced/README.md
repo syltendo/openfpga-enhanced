@@ -1,8 +1,7 @@
 # Gradius Enhanced — Vulcan Venture Enhanced
 
 > **Status: unpublished.** This entry is part of my local collection
-> scaffold. It has not been released, and it has **not been sent to
-> Jotego**. The package is rebuilt and installed on my card for a hardware
+> scaffold. It has not been released yet. The package is rebuilt and installed on my card for a hardware
 > retest; until that pass is done, treat this as a work in progress.
 
 This is my Enhanced version of Gradius II for Jotego's `jttwin16` core.

@@ -8,7 +8,7 @@
   "publication": {
     "state": "unpublished",
     "sent_upstream": false,
-    "notes": "Planned/prototype entry only: design documents, no install files, no MRA, nothing built, installed, published, or sent to Jotego. The 6809 stub design was validated on synthetic bytes only; per-set hook sites require Syl's own ROM sets."
+    "notes": "Planned/prototype entry only: design documents, no install files, no MRA, nothing built, installed, or published yet. The 6809 stub design was validated on synthetic bytes only; per-set hook sites require Syl's own ROM sets."
   },
   "game": {
     "title": "Ghosts'n Goblins",

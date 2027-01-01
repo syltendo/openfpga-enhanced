@@ -6,7 +6,7 @@
   "type": "enhanced-mra",
   "status": "planned",
   "publication": {
-    "notes": "Planned entry only: design documents, no install files, nothing built, nothing sent to bazset or jlrh. The stock bazset Xexex 1.0.0 core does run on Syl's Pocket; it simply takes a long time to load (see known_issues).",
+    "notes": "Planned entry only: design documents, no install files, nothing built yet. The stock bazset Xexex 1.0.0 core does run on Syl's Pocket; it simply takes a long time to load (see known_issues).",
     "sent_upstream": false,
     "state": "unpublished"
   },

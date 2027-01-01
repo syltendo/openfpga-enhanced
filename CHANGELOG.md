@@ -7,8 +7,7 @@ Per-entry changes also go in the entry's own README.
 
 - Local scaffold created. Not published, no remote repository.
 - First entry added locally: Gradius Enhanced (Vulcan Venture Enhanced)
-  for Jotego `jttwin16`. Unpublished, hardware retest pending, not sent
-  to Jotego.
+  for Jotego `jttwin16`. Unpublished, hardware retest pending.
 - Planned entry added: Xexex Enhanced for bazset `Xexex` — design
   documents only (manifest, README, DESIGN.md), no install files.
   Japanese version proposed first; Start Stage/Loop, parallel Turbo
@@ -26,8 +25,7 @@ Per-entry changes also go in the entry's own README.
   World/Japan, so the comfort settings need new patch code). Both are
   design documents only (manifest, README, DESIGN.md), with no install
   files and no MRAs; both are blocked on Syl's own ROM sets to find the
-  patch hook sites. Nothing built, installed, published, or sent to
-  Jotego.
+  patch hook sites. Nothing built, installed, or published yet.
 - Distribution research summarised in `docs/distribution.md`: chosen
   repository name `syltendo/openfpga-enhanced` (not created), GitHub
   SD-root release zips first, then pupdate Pocket Extras, a separate

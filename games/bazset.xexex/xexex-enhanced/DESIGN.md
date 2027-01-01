@@ -1,8 +1,7 @@
 # Xexex Enhanced — design and research
 
 Status: **planned entry, design only.** No MRA, instance JSON, preset,
-or settings recipe has been written, and nothing has been sent
-upstream. This document records what the stock core and the game
+or settings recipe has been written yet. This document records what the stock core and the game
 actually provide, what the Enhanced entry should add, the
 implementation routes with their real constraints, and the decisions
 that are Syl's to make. Player-facing wording lives in

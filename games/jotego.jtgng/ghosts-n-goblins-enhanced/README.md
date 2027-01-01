@@ -3,7 +3,7 @@
 > **Status: planned, unpublished, nothing to install yet.** This folder is
 > the design for an Enhanced version of Ghosts'n Goblins for Jotego's
 > `jtgng` core. No MRA, instance JSON, or preset exists yet, nothing has
-> been built or installed, and nothing has been sent to Jotego. The full
+> been built or installed yet. The full
 > research, the patch design, and the exact blockers are in
 > [DESIGN.md](DESIGN.md).
 

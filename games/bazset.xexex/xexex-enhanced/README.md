@@ -3,8 +3,8 @@
 > **Status: planned, unpublished, nothing to install yet.** This folder is
 > the design for an Enhanced version of Xexex for bazset's `Xexex` core
 > (1.0.0). No MRA, instance JSON, or preset exists yet, and nothing has
-> been sent to bazset or to jlrh, whose `konami-fpga` arcade core the
-> Pocket port is based on. The full research and the open decisions are
+> been built yet. The Pocket port is based on jlrh's `konami-fpga`
+> arcade core. The full research and the open decisions are
 > in [DESIGN.md](DESIGN.md).
 
 > **Loading takes a long time — wait before you judge it.** The stock

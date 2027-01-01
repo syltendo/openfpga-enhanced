@@ -1,9 +1,8 @@
 # openFPGA Enhanced Games
 
 > **Status: public scaffold, no release yet.** Nothing here has been
-> released, and no entry has been sent to its upstream core author unless
-> its own README says so. I will remove this banner when I publish the
-> first release.
+> released yet. I will remove this banner when I publish the first
+> release.
 
 I make small quality-of-life versions of arcade games I love playing on my
 Analogue Pocket: clearer settings menus, a few comfort options, and
@@ -19,9 +18,9 @@ Enhanced MRA only describes how to assemble and patch your own set.
 
 | Game | Entry | Core | Type | Status |
 | --- | --- | --- | --- | --- |
-| Gradius II | [Gradius Enhanced](games/jotego.jttwin16/gradius-enhanced/) — on the Pocket, **Vulcan Venture Enhanced** (one version) | Jotego `jttwin16` | Enhanced MRA + QoL JSON | Unpublished, hardware retest pending, **not sent to Jotego** |
-| Ghosts'n Goblins | [Ghosts'n Goblins Enhanced](games/jotego.jtgng/ghosts-n-goblins-enhanced/) — design only; World set 1, US, and Makaimura (Japan revision G) curated, one variant per version | Jotego `jtgng` | Planned Enhanced MRA (patch-only, no core change) | **Planned/prototype**: nothing built or installable yet; blocked on my own ROM sets to find the patch hook sites, **not sent to Jotego** |
-| Ghouls'n Ghosts | [Ghouls'n Ghosts Enhanced](games/jotego.jtcps1/ghouls-n-ghosts-enhanced/) — design only; **World version is the recommended base**, Japan/Resale/USA stay stock | Jotego `jtcps1` | Planned Enhanced MRA (patch-only, no core change) | **Planned/prototype**: nothing built or installable yet; the USA debug features are absent from World/Japan, so this needs new patch code and my World set for the hooks, **not sent to Jotego** |
+| Gradius II | [Gradius Enhanced](games/jotego.jttwin16/gradius-enhanced/) — on the Pocket, **Vulcan Venture Enhanced** (one version) | Jotego `jttwin16` | Enhanced MRA + QoL JSON | Unpublished, hardware retest pending |
+| Ghosts'n Goblins | [Ghosts'n Goblins Enhanced](games/jotego.jtgng/ghosts-n-goblins-enhanced/) — design only; World set 1, US, and Makaimura (Japan revision G) curated, one variant per version | Jotego `jtgng` | Planned Enhanced MRA (patch-only, no core change) | **Planned/prototype**: nothing built or installable yet; blocked on my own ROM sets to find the patch hook sites |
+| Ghouls'n Ghosts | [Ghouls'n Ghosts Enhanced](games/jotego.jtcps1/ghouls-n-ghosts-enhanced/) — design only; **World version is the recommended base**, Japan/Resale/USA stay stock | Jotego `jtcps1` | Planned Enhanced MRA (patch-only, no core change) | **Planned/prototype**: nothing built or installable yet; the USA debug features are absent from World/Japan, so this needs new patch code and my World set for the hooks |
 | Xexex | [Xexex Enhanced](games/bazset.xexex/xexex-enhanced/) — design only, Japanese version proposed first | bazset `Xexex` | Planned Enhanced MRA (needs core input/settings support) | **Planned**: nothing built or installable yet; stock core runs, loading just takes a long time — wait at least 60 seconds |
 
 ## How an entry works

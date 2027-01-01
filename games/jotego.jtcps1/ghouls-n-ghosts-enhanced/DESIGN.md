@@ -1,8 +1,7 @@
 # Ghouls'n Ghosts Enhanced — design
 
 Status: **planned / prototype design only.** No MRA, instance JSON, or
-preset exists in this entry, nothing is installable, and nothing has
-been sent to Jotego. This document records the 2027-01-01 research
+preset exists in this entry and nothing is installable yet. This document records the 2027-01-01 research
 prototype so the work can start the moment Syl's World set is available.
 
 ## 1. Decisive answer: the debug code is absent from World/Japan

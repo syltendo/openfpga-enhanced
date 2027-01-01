@@ -1,8 +1,7 @@
 # Ghosts'n Goblins Enhanced — design
 
 Status: **planned / prototype design only.** No MRA, instance JSON, or
-preset exists in this entry, nothing is installable, and nothing has
-been sent to Jotego. This document records the 2027-01-01 feasibility
+preset exists in this entry and nothing is installable yet. This document records the 2027-01-01 feasibility
 research so the work can start the moment Syl's ROM sets are available.
 
 ## Verdict
