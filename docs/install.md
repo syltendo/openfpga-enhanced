@@ -31,18 +31,18 @@ give the exact filenames; this page is the general recipe.
    saved Interact/Input settings behind and the menu looks wrong, delete
    that entry's saved settings and relaunch so defaults are recreated.
 4. **Launch and check.** Open the game from the core's list (Enhanced
-   entries usually sit in Alternatives), confirm the settings menu shows
+   entries usually sit in the `_enhanced` folder), confirm the settings menu shows
    the entry's options with the documented defaults, and play a credit.
 
 ## What goes where
 
 | SD path | What it is | Shipped here? |
 | --- | --- | --- |
-| `Assets/<platform>/<author.core>/.../<Game>.json` | Instance JSON (points at the ROM) | Yes |
-| `Assets/<platform>/<author.core>/.../<Game>.mra` | Enhanced MRA, beside the instance | Yes, for Enhanced entries |
+| `Assets/<platform>/<author.core>/_enhanced/<Game>.json` | Instance JSON (points at the ROM) | Yes |
+| `Assets/<platform>/<author.core>/_enhanced/<Game>.mra` | Enhanced MRA, beside the instance | Yes, for Enhanced entries |
 | `Assets/<platform>/common/<game>.rom` | The built ROM | **Never** — you build it from your set |
-| `Presets/<author.core>/Interact/.../<Game>.json` | Settings menu preset (minified) | Yes, when the entry has one |
-| `Presets/<author.core>/Input/.../<Game>.json` | Button layout preset | Yes, when the entry has one |
+| `Presets/<author.core>/Interact/<platform>/<author.core>/_enhanced/<Game>.json` | Settings menu preset (minified), mirroring the instance path | Yes, when the entry has one |
+| `Presets/<author.core>/Input/<platform>/<author.core>/_enhanced/<Game>.json` | Button layout preset, mirroring the instance path | Yes, when the entry has one |
 | `Cores/<author.core>/...` | The core itself | No — install from its author |
 | `Platforms/...`, platform images | Platform definitions and art | No — never overwritten |
 | `Settings/...` | Your saved settings | No — PocketOS creates these |
@@ -51,4 +51,7 @@ give the exact filenames; this page is the general recipe.
 
 Delete its instance JSON, MRA, and presets at the paths listed in its
 manifest, plus the built `.rom` in `common/` if you no longer want it.
-The stock game and core are untouched.
+The stock game and core are untouched. If you installed an early
+prototype from `_alternatives/`, delete that copy too: Enhanced entries
+now live in `_enhanced/`, and saved settings or Recent entries pointing
+at the old path do not carry over.

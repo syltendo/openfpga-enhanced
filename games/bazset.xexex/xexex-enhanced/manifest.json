@@ -4,11 +4,11 @@
   "title": "Xexex Enhanced",
   "display_name": "Xexex Enhanced",
   "type": "enhanced-mra",
-  "status": "planned",
+  "status": "draft",
   "publication": {
-    "notes": "Planned entry only: design documents, no install files, nothing built yet. The stock bazset Xexex 1.0.0 core does run on Syl's Pocket; it simply takes a long time to load (see known_issues).",
+    "state": "unpublished",
     "sent_upstream": false,
-    "state": "unpublished"
+    "notes": "Baked-variant prototype built 2027-01-01, not installed, not published, hardware test pending."
   },
   "game": {
     "publisher": "Konami",
@@ -40,14 +40,12 @@
     ]
   },
   "features": [
-    "PLANNED Start Stage 1-7 and Start Loop 1-2 (non-persistent, stock title/attract flow kept)",
-    "PLANNED parallel Turbo Shot on X (top): a separate button that never replaces the normal Shot on B (bottom), so hold-to-charge and the tentacle release stay stock",
-    "PLANNED Free Play by default (native EEPROM Coin Option, no program patch needed)",
-    "PLANNED Difficulty Easy/Normal (default)/Hard/Very Hard mapped onto the game's own 8 EEPROM difficulty levels, factory level 4 = Normal",
-    "PLANNED Lives setting for the Japanese version (exact choices to confirm against the program; no lives option exists in the overseas EEPROM options)",
-    "PLANNED Invincibility Off/On (separate from any hitbox change; no small-hitbox claim)",
-    "PLANNED weapon/power comfort: Flint tentacles and starting weapon/power options, exact menu to settle in DESIGN.md",
-    "PLANNED settings menu in Syl's order: Coinage, Difficulty, Start Stage, Start Loop, then the comfort block"
+    "Free Play (EEPROM byte 0x13 bit3, checksum recomputed)",
+    "Difficulty Easy/Normal/Hard/Very Hard baked EEPROM variants (levels 2/4/6/8 of 8)",
+    "Lives: 3 ships stock, 5 Ships variant (EEPROM player-ships field)",
+    "Start Stage 2-7 baked instances (program patch stub)",
+    "Start Loop 2 baked instance (program patch stub)",
+    "Japanese version base; stock files untouched, distinct filenames"
   ],
   "controls": {
     "A (right)": "Flint - deploy/recall, or launch while charged",
@@ -68,34 +66,156 @@
     "weapon_power": "Stock (no starting weapon or tentacle bonus)"
   },
   "known_issues": [
-    "LONG LOAD, NOT A HANG: the stock core takes a long time to load and the screen can sit black while it does. On Syl's Pocket (2027-01-01) every variant first looked like a black-screen failure with no error; it was resolved simply by waiting longer. Test instructions must say: launch, then wait at least 60 seconds before judging it failed. Do not quit and relaunch early and call that a result.",
-    "Planned only: no MRA, instance JSON, preset, or .nv recipe exists in this entry yet, so there is nothing to install from it.",
-    "The stock bazset core exposes no Interact settings menu and only four inputs (Shot, Flint, Coin, Start); settings are fixed at factory defaults and high scores/settings are not saved. A settings menu and a separate Turbo Shot button therefore need core support (extra input/status bits) or a baked-variant prototype - a program patch alone cannot see a Pocket button the core does not route. See DESIGN.md.",
-    "Game settings live in a 128-byte EEPROM file (.nv, e.g. xexexj.nv) beside the .rom in Assets/xexex/common/, not in DIP switches. There is no DIP bank to reinterpret the way the Gradius Enhanced MRA does. Free Play and difficulty are native EEPROM options; the rest needs a patch plus a settings channel.",
-    "Pause is not planned on Start (join/continue need it) and no spare button is routed by the stock core. Whether the Pocket menu pauses this core cleanly (image, sound, resume) is untested; a patch-only pause would freeze the program while the sound CPU keeps playing. See DESIGN.md.",
-    "Upstream known limits (bazset Xexex page): choosing another version from inside the running core hung on the loading squares in one test build - quit the core and reopen it to change version; dock and player 2 not verified; not every version checked in every stage.",
-    "Base version is a proposal, not a decision: Japanese JAA (lives, checkpoints, six laser weapons, alternating 2P) first, overseas EAA/AAA/UAA Orius (energy meter, homing missiles, simultaneous co-op) as a later port of the recipe. Syl to confirm."
+    "LONG LOAD: wait at least 60 seconds on launch (stock core behaviour, resolved by waiting).",
+    "No live menu and no parallel Turbo Shot on X: stock core routes only Shot/Flint/Coin/Start and has no Interact variables; needs bazset/jlrh core support. Shot/Flint stay stock A/B in this prototype.",
+    "Invincibility, Flint Power and Start Weapon not built: JAA RAM variables not yet proven; not claimed.",
+    "Baked variants do not combine (e.g. Stage 5 + Easy needs a combined build).",
+    "Start Stage stub runs at game-state 0; attract demo stage and continue behaviour need hardware check.",
+    "Hardware test pending; nothing installed or published."
   ],
   "build": {
     "method": "mra",
-    "mra": "Xexex Enhanced.mra (planned; does not exist yet)",
-    "output_rom": "Assets/xexex/common/xexex-enhanced.rom (planned name; a matching 128-byte xexex-enhanced.nv EEPROM file would also be required)",
+    "mra": "Xexex Enhanced.mra + Stage/Loop variants + .settings.xml EEPROM recipes",
+    "output_rom": "Assets/xexex/common/xexex-enhanced*.rom + matching .nv",
     "rom_included": false
   },
-  "install_files": [],
+  "install_files": [
+    {
+      "source": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced 5 Ships.json",
+      "destination": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced 5 Ships.json",
+      "kind": "instance"
+    },
+    {
+      "source": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced 5 Ships.settings.xml",
+      "destination": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced 5 Ships.settings.xml",
+      "kind": "settings-recipe"
+    },
+    {
+      "source": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Easy.json",
+      "destination": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Easy.json",
+      "kind": "instance"
+    },
+    {
+      "source": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Easy.settings.xml",
+      "destination": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Easy.settings.xml",
+      "kind": "settings-recipe"
+    },
+    {
+      "source": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Hard.json",
+      "destination": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Hard.json",
+      "kind": "instance"
+    },
+    {
+      "source": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Hard.settings.xml",
+      "destination": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Hard.settings.xml",
+      "kind": "settings-recipe"
+    },
+    {
+      "source": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Loop 2.json",
+      "destination": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Loop 2.json",
+      "kind": "instance"
+    },
+    {
+      "source": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Loop 2.mra",
+      "destination": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Loop 2.mra",
+      "kind": "mra"
+    },
+    {
+      "source": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Stage 2.json",
+      "destination": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Stage 2.json",
+      "kind": "instance"
+    },
+    {
+      "source": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Stage 2.mra",
+      "destination": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Stage 2.mra",
+      "kind": "mra"
+    },
+    {
+      "source": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Stage 3.json",
+      "destination": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Stage 3.json",
+      "kind": "instance"
+    },
+    {
+      "source": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Stage 3.mra",
+      "destination": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Stage 3.mra",
+      "kind": "mra"
+    },
+    {
+      "source": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Stage 4.json",
+      "destination": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Stage 4.json",
+      "kind": "instance"
+    },
+    {
+      "source": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Stage 4.mra",
+      "destination": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Stage 4.mra",
+      "kind": "mra"
+    },
+    {
+      "source": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Stage 5.json",
+      "destination": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Stage 5.json",
+      "kind": "instance"
+    },
+    {
+      "source": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Stage 5.mra",
+      "destination": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Stage 5.mra",
+      "kind": "mra"
+    },
+    {
+      "source": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Stage 6.json",
+      "destination": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Stage 6.json",
+      "kind": "instance"
+    },
+    {
+      "source": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Stage 6.mra",
+      "destination": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Stage 6.mra",
+      "kind": "mra"
+    },
+    {
+      "source": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Stage 7.json",
+      "destination": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Stage 7.json",
+      "kind": "instance"
+    },
+    {
+      "source": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Stage 7.mra",
+      "destination": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Stage 7.mra",
+      "kind": "mra"
+    },
+    {
+      "source": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Very Hard.json",
+      "destination": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Very Hard.json",
+      "kind": "instance"
+    },
+    {
+      "source": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Very Hard.settings.xml",
+      "destination": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced Very Hard.settings.xml",
+      "kind": "settings-recipe"
+    },
+    {
+      "source": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced.json",
+      "destination": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced.json",
+      "kind": "instance"
+    },
+    {
+      "source": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced.mra",
+      "destination": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced.mra",
+      "kind": "mra"
+    },
+    {
+      "source": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced.settings.xml",
+      "destination": "Assets/xexex/bazset.Xexex/_enhanced/Xexex Enhanced.settings.xml",
+      "kind": "settings-recipe"
+    }
+  ],
   "testing": {
-    "hardware": [
-      "Stock core only, 2027-01-01: Syl's card files (bazset.Xexex 1.0.0 bitstream, four instances, four 11,927,552-byte ROMs, four 128-byte .nv files) SHA-256-matched the author package, and the apparent black screen on all variants resolved by waiting longer for the load. No Enhanced entry exists to test yet."
+    "simulation": [
+      "68000 stub executed in Unicorn for Stage 2, Stage 7 and Loop 2: RAM $82019/$8201b set correctly, return to $89e8.",
+      "EEPROM checksum identity verified for all 5 settings recipes (sum == word0, word0+word2 == 0xFFFF).",
+      "Stock JAA card ROM/NV SHA-256 match bazset manifest; MRA recipe taken from Syl's card stock MRA."
     ],
+    "hardware": [],
     "pending": [
-      "Syl confirms the base version (proposed: Japan JAA first) and the weapon/power menu shape in DESIGN.md.",
-      "Decide the settings channel with the core author (Interact/status bits + extra input bit for Turbo Shot) or approve a baked-variant prototype first.",
-      "Measure the stock load time on handheld and docked so the README can state a real wait instead of a safe 60 seconds.",
-      "Pocket-menu pause behaviour on the stock core: image, sound, resume, and whether music restarts cleanly.",
-      "Docked play and player 2 (alternating on JAA, simultaneous co-op overseas) - upstream says unverified.",
-      "Once built: full pass per docs/testing-standards.md, executing the real patched bytes before hardware, every setting in live play, turbo/charge/Flint button combinations, relaunch persistence."
-    ],
-    "simulation": []
+      "Install at next sd in: launch Enhanced (wait 60s+), Free Play start, Stage 7, Loop 2, Easy, 5 Ships, attract/continue neighbours, docked P2."
+    ]
   },
   "credits": [
     {

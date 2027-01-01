@@ -71,9 +71,9 @@ in live play, not while paused.
    (that internal filename is what the instance JSON points at).
 3. Copy this entry's `files/Assets/` and `files/Presets/` to the card
    root, merging. You should end up with the instance JSON and MRA in
-   `Assets/jttwin16/jotego.jttwin16/_alternatives/` and the Interact
-   preset under `Presets/jotego.jttwin16/Interact/.../_alternatives/`.
-4. Launch **Vulcan Venture Enhanced** from Alternatives and check the
+   `Assets/jttwin16/jotego.jttwin16/_enhanced/` and the Interact
+   preset under `Presets/jotego.jttwin16/Interact/.../_enhanced/`.
+4. Launch **Vulcan Venture Enhanced** from the `_enhanced` folder and check the
    defaults above. If you ran an earlier prototype and the menu looks
    wrong, delete its saved Interact settings and relaunch so defaults are
    recreated.

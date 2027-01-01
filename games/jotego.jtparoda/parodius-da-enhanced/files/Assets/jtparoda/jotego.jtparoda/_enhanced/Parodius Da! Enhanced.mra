@@ -1,0 +1,57 @@
+<misterromdescription>
+    <name>Parodius Da! Enhanced</name>
+    <setname>parodius</setname>
+    <rbf>jtparoda</rbf>
+    <year>1990</year>
+    <manufacturer>Konami</manufacturer>
+    <players>2</players>
+    <joystick>8-way</joystick>
+    <rotation>Horizontal</rotation>
+    <region>World</region>
+    <!-- PROTOTYPE: World set 1, Free Play only. DIP bits reinterpreted;
+         default word FF,52,FF is byte-identical to stock defaults.
+         Program patches (hook sites) pending Syl's parodius.zip analysis;
+         decoder stub validated separately. Do not install yet. -->
+    <switches default="FF,52,FF">
+        <dip name="Konami Code" bits="0" ids="Off,On"/>
+        <dip name="Bell Stock" bits="1" ids="3 Bombs,Stock"/>
+        <dip name="Hitbox" bits="2,3" ids="Invincible,Small,Normal,Normal"/>
+        <dip name="Start Stage" bits="4,5,6,7" ids="10,9,8,7,6,5,4,3,2,1,1,1,1,1,1,1"/>
+        <dip name="Lives" bits="8,9" ids="7,4,3,2"/>
+        <dip name="Start Loop" bits="10" ids="1,2"/>
+        <dip name="Bonus Life" bits="11" ids="30k 100k,20k 80k"/>
+        <dip name="Rank" bits="12" ids="Low,Original"/>
+        <dip name="Difficulty" bits="13,14" ids="Very Hard,Hard,Normal,Easy"/>
+        <dip name="Demo Sounds" bits="15" ids="On,Off"/>
+        <dip name="Weapon Assist" bits="16,19" ids="Both,Turbo Missile,Turbo Shot,Off"/>
+        <dip name="2P Controls" bits="17" ids="Dual,Shared"/>
+        <dip name="Service Mode" bits="18" ids="On,Off"/>
+    </switches>
+    <buttons names="Power-Up,Shot,Missile/Bell,Shot+Missile,P1 Start/Pause,P2 Start/Pause,Coin" default="Y,B,A,X,Start,Select"/>
+    <rom index="1"><part>60 8E</part></rom>
+    <nvram index="2" size="128"/>
+    <rom index="0" zip="parodius.zip" md5="None" address="0x30000000">
+        <part>01 00 00 00</part>
+        <part name="955l01.f5" crc="49a658eb"/>
+        <part name="955l02.h5" crc="161d7322"/>
+        <part repeat="0x40000">FF</part>
+        <part name="955e03.d14" crc="940aa356"/>
+        <part repeat="0x10000">FF</part>
+        <part name="955d04.c5" crc="e671491a"/>
+        <part name="955d04.c5" crc="e671491a"/>
+        <part repeat="0x40000">FF</part>
+        <interleave output="32">
+            <part name="955d07.k19" crc="89473fec" map="0021"/>
+            <part name="955d08.k24" crc="43d5cda1" map="2100"/>
+        </interleave>
+        <interleave output="32">
+            <part name="955d05.k13" crc="7a1e55e0" map="0021"/>
+            <part name="955d06.k8" crc="f4252875" map="2100"/>
+        </interleave>
+        <patch offset="0x80015">00 00 00</patch>
+        <patch offset="0x805EA">00 00 00</patch>
+        <patch offset="0x805FC">00 00</patch>
+        <patch offset="0x80611">00 00 00</patch>
+        <patch offset="0x80619">00 00 00</patch>
+    </rom>
+</misterromdescription>

@@ -73,18 +73,18 @@
   },
   "install_files": [
     {
-      "source": "Assets/jttwin16/jotego.jttwin16/_alternatives/Vulcan Venture Enhanced.json",
-      "destination": "Assets/jttwin16/jotego.jttwin16/_alternatives/Vulcan Venture Enhanced.json",
+      "source": "Assets/jttwin16/jotego.jttwin16/_enhanced/Vulcan Venture Enhanced.json",
+      "destination": "Assets/jttwin16/jotego.jttwin16/_enhanced/Vulcan Venture Enhanced.json",
       "kind": "instance"
     },
     {
-      "source": "Assets/jttwin16/jotego.jttwin16/_alternatives/Vulcan Venture Enhanced.mra",
-      "destination": "Assets/jttwin16/jotego.jttwin16/_alternatives/Vulcan Venture Enhanced.mra",
+      "source": "Assets/jttwin16/jotego.jttwin16/_enhanced/Vulcan Venture Enhanced.mra",
+      "destination": "Assets/jttwin16/jotego.jttwin16/_enhanced/Vulcan Venture Enhanced.mra",
       "kind": "mra"
     },
     {
-      "source": "Presets/jotego.jttwin16/Interact/jttwin16/jotego.jttwin16/_alternatives/Vulcan Venture Enhanced.json",
-      "destination": "Presets/jotego.jttwin16/Interact/jttwin16/jotego.jttwin16/_alternatives/Vulcan Venture Enhanced.json",
+      "source": "Presets/jotego.jttwin16/Interact/jttwin16/jotego.jttwin16/_enhanced/Vulcan Venture Enhanced.json",
+      "destination": "Presets/jotego.jttwin16/Interact/jttwin16/jotego.jttwin16/_enhanced/Vulcan Venture Enhanced.json",
       "kind": "interact-preset"
     }
   ],

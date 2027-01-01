@@ -20,8 +20,10 @@ python3 tools/validate.py --release    # also fail on unpublished entries
   shippable entry), while every other status must list at least one
   install file.
 - **Install files:** each listed file exists under `files/`, destination
-  matches its SD path, MRAs sit beside their instance JSON (never in
-  `common/`), and no two entries install different bytes to one path.
+  matches its SD path, every install file lives in an `_enhanced/`
+  folder (never `_alternatives/` or `_extras/`), MRAs sit beside their
+  instance JSON (never in `common/`), and no two entries install
+  different bytes to one path.
 - **JSON:** parses; Interact presets are minified (single line) and under
   a size ceiling — tab-indented presets around 7.5 KB have broken
   PocketOS, so the checker warns well before that.

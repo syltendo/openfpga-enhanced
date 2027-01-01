@@ -340,7 +340,7 @@ optional follow-up:
 
 With that, the entry is a normal collection citizen: instance JSON
 + Enhanced MRA beside it in
-`Assets/xexex/bazset.Xexex/_alternatives/`, minified Interact/Input
+`Assets/xexex/bazset.Xexex/_enhanced/`, minified Interact/Input
 presets, built `.rom` + `.nv` in `common/` from the user's sets,
 settings that restart the game only where a DIP change would (and
 the README says which). Nothing here needs the core author to adopt

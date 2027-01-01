@@ -46,8 +46,8 @@
   },
   "install_files": [
     {
-      "source": "Assets/<platform>/<author.core>/_alternatives/Game Enhanced.json",
-      "destination": "Assets/<platform>/<author.core>/_alternatives/Game Enhanced.json",
+      "source": "Assets/<platform>/<author.core>/_enhanced/Game Enhanced.json",
+      "destination": "Assets/<platform>/<author.core>/_enhanced/Game Enhanced.json",
       "kind": "instance"
     }
   ],

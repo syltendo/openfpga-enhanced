@@ -55,9 +55,9 @@ tested core versions) for the future plugin and Pocket Arcade, plus
 Inside either zip:
 
 ```
-Assets/<platform>/<author.core>/_alternatives/<Game>.json
-Assets/<platform>/<author.core>/_alternatives/<Game>.mra      (Enhanced)
-Presets/<author.core>/Interact/<platform>/<author.core>/_alternatives/<Game>.json
+Assets/<platform>/<author.core>/_enhanced/<Game>.json
+Assets/<platform>/<author.core>/_enhanced/<Game>.mra      (Enhanced)
+Presets/<author.core>/Interact/<platform>/<author.core>/_enhanced/<Game>.json
 README.md            the entry README (per-entry zip) or collection README
 LICENSE
 NOTICE.md
@@ -70,6 +70,10 @@ Hard rules for every zip:
 - No `Cores/`, `Platforms/`, platform images, or `Settings/`.
 - MRAs beside their instance JSON, never in `common/` (updaters treat
   `common/` MRAs as auto-build inputs; that is not what these are).
+- Instance JSONs, MRAs, and presets live in `_enhanced/` (presets
+  mirror the instance path), never `_alternatives/` — that folder is
+  for regional/revision variants and some updaters skip it — and never
+  `_extras/`. The validator enforces this.
 - Interact/preset JSON minified; bitstream-length limits do not apply
   here because no core ships, but preset size does — see validation.
 - An entry whose manifest says `publication.state: unpublished` is

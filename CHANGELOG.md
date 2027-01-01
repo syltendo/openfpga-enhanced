@@ -5,6 +5,13 @@ Per-entry changes also go in the entry's own README.
 
 ## Unreleased
 
+- Folder convention settled: Enhanced instance JSONs, MRAs, and presets
+  live in `_enhanced/` (presets mirror the instance path), not
+  `_alternatives/` (regional/revision variants; some updaters skip it)
+  and not `_extras/`. Gradius, Xexex, and Parodius Da! prototype files,
+  manifests, docs, and templates moved; `tools/validate.py` now
+  enforces `_enhanced/` for every install file.
+
 - Local scaffold created. Not published, no remote repository.
 - First entry added locally: Gradius Enhanced (Vulcan Venture Enhanced)
   for Jotego `jttwin16`. Unpublished, hardware retest pending.

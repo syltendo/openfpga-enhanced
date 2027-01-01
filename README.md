@@ -21,7 +21,8 @@ Enhanced MRA only describes how to assemble and patch your own set.
 | Gradius II | [Gradius Enhanced](games/jotego.jttwin16/gradius-enhanced/) — on the Pocket, **Vulcan Venture Enhanced** (one version) | Jotego `jttwin16` | Enhanced MRA + QoL JSON | Unpublished, hardware retest pending |
 | Ghosts'n Goblins | [Ghosts'n Goblins Enhanced](games/jotego.jtgng/ghosts-n-goblins-enhanced/) — design only; World set 1, US, and Makaimura (Japan revision G) curated, one variant per version | Jotego `jtgng` | Planned Enhanced MRA (patch-only, no core change) | **Planned/prototype**: nothing built or installable yet; blocked on my own ROM sets to find the patch hook sites |
 | Ghouls'n Ghosts | [Ghouls'n Ghosts Enhanced](games/jotego.jtcps1/ghouls-n-ghosts-enhanced/) — design only; **World version is the recommended base**, Japan/Resale/USA stay stock | Jotego `jtcps1` | Planned Enhanced MRA (patch-only, no core change) | **Planned/prototype**: nothing built or installable yet; the USA debug features are absent from World/Japan, so this needs new patch code and my World set for the hooks |
-| Xexex | [Xexex Enhanced](games/bazset.xexex/xexex-enhanced/) — design only, Japanese version proposed first | bazset `Xexex` | Planned Enhanced MRA (needs core input/settings support) | **Planned**: nothing built or installable yet; stock core runs, loading just takes a long time — wait at least 60 seconds |
+| Xexex | [Xexex Enhanced](games/bazset.xexex/xexex-enhanced/) — Japanese version, baked variants (Free Play, difficulty, 5 Ships, Start Stage 2–7, Loop 2) in `_enhanced/` | bazset `Xexex` | Enhanced MRA + EEPROM settings recipes | **Draft prototype**, unpublished, hardware test pending; stock core loads slowly — wait at least 60 seconds |
+| Parodius Da! | [Parodius Da! Enhanced](games/jotego.jtparoda/parodius-da-enhanced/) — World version, Free Play, Rank and Bell Stock settings | Jotego `jtparoda` | Enhanced MRA + QoL JSON | **Draft prototype**, unpublished; program patch hook sites still pending |
 
 ## How an entry works
 
@@ -68,6 +69,11 @@ is summarised in [docs/distribution.md](docs/distribution.md).
 - No core files, no `Platforms/` files, no platform images, and no saved
   `Settings/` — those are yours or the core author's, not mine to ship.
 - MRAs sit beside their instance JSON, never in `common/`.
+- Enhanced entries live in an `_enhanced/` folder inside the core's
+  Assets folder (presets mirror that path), never in `_alternatives/`
+  — that folder means regional/revision variants and some updaters
+  skip it — and never in `_extras/`. These are curated main variants,
+  and the folder says so.
 - Interact and preset JSON is minified; large pretty-printed presets have
   broken PocketOS for me before.
 - I only claim what I tested. Simulation results and hardware results are
@@ -78,7 +84,7 @@ is summarised in [docs/distribution.md](docs/distribution.md).
 ## Credits and license
 
 The cores these entries run on are the work of their authors — Jotego's
-`jttwin16`, `jtgng`, and `jtcps1`, and bazset's `Xexex`. My original JSON, scripts, and docs are
+`jttwin16`, `jtgng`, `jtcps1`, and `jtparoda`, and bazset's `Xexex`. My original JSON, scripts, and docs are
 MIT licensed; patches, upstream cores, and game trademarks are covered
 separately in [NOTICE.md](NOTICE.md) and
 [docs/licensing-and-credits.md](docs/licensing-and-credits.md). This is a

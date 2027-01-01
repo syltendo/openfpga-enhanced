@@ -134,7 +134,7 @@ Hard packaging rules — packaging fails the release otherwise:
   naming the missing or wrong set — when CRCs do not match. Never fetch
   ROMs over HTTP.
 - **Core updates may overwrite or orphan entry files.** Distinct
-  "Enhanced" names in `_alternatives/` should not collide with stock
+  "Enhanced" names in `_enhanced/` should not collide with stock
   files, but that is per-core behaviour, not a guarantee. A channel
   that re-runs after core updates (plugin auto-run, Pocket Arcade
   re-install) is materially more robust than a one-shot unzip. Whether

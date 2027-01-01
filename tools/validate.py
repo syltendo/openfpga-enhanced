@@ -6,9 +6,10 @@ Usage:
     python3 tools/validate.py --release  # also fail on unpublished entries
 
 Checks: no ROM-like files, no common/Cores/Platforms/Settings payloads,
-manifest sanity, install_files exist and match SD paths, no destination
-collisions between entries, JSON parses, Interact presets minified and
-small, MRA XML well-formed with hex patches.
+manifest sanity, install_files exist and match SD paths, every install
+file under an _enhanced/ folder (never _alternatives/ or _extras/), no
+destination collisions between entries, JSON parses, Interact presets
+minified and small, MRA XML well-formed with hex patches.
 """
 import hashlib
 import json
@@ -91,6 +92,12 @@ def check_entry(entry_dir, destinations, release):
         if source != dest:
             warn(f"{rel}: source != destination for {source!r} (allowed, but unusual)")
         parts = Path(dest).parts
+        if "_enhanced" not in parts:
+            err(f"{rel}: install file must live in an _enhanced/ folder "
+                f"(not _alternatives/ or _extras/): {dest}")
+        if {"_alternatives", "_extras"} & set(parts):
+            err(f"{rel}: _alternatives/_extras folder is not the "
+                f"Enhanced convention: {dest}")
         if FORBIDDEN_PARTS & set(parts):
             err(f"{rel}: destination in forbidden tree: {dest}")
         if kind == "mra" and "common" in parts:
@@ -116,6 +123,8 @@ def check_entry(entry_dir, destinations, release):
                 sd_path = path.relative_to(files_dir).as_posix()
                 if FORBIDDEN_PARTS & set(Path(sd_path).parts):
                     err(f"{rel}: forbidden tree under files/: {sd_path}")
+                if "_enhanced" not in Path(sd_path).parts:
+                    err(f"{rel}: file under files/ outside _enhanced/: {sd_path}")
                 if sd_path not in listed:
                     err(f"{rel}: file under files/ not listed in manifest: {sd_path}")
 

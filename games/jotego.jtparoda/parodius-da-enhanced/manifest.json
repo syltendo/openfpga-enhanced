@@ -1,0 +1,128 @@
+{
+  "build": {
+    "method": "mra",
+    "mra": "Parodius Da! Enhanced.mra (planned; does not exist yet)",
+    "output_rom": "Assets/jtparoda/common/parodius-enhanced.rom (planned name, platform id to confirm)",
+    "rom_included": false
+  },
+  "controls": {
+    "A (right)": "Missile / Bell power",
+    "B (bottom)": "Shot",
+    "Select": "Coin (unneeded in Free Play)",
+    "Start": "Start / Pause",
+    "X (top)": "Shot+Missile",
+    "Y (left)": "Power-Up (never pulsed)"
+  },
+  "core": {
+    "author": "Jotego",
+    "platform_id": "jtparoda",
+    "shortname": "jtparoda",
+    "tested_versions": [
+      "Stock core only; this entry is not built yet. Platform id to confirm from installed package."
+    ]
+  },
+  "credits": [
+    {
+      "name": "Jotego",
+      "role": "jtparoda Analogue Pocket core"
+    },
+    {
+      "name": "Syl (syltendo)",
+      "role": "Planned Enhanced entry design and documentation"
+    }
+  ],
+  "defaults": {
+    "bell_stock": "Stock",
+    "coinage": "Free Play",
+    "difficulty": "Normal",
+    "hitbox": "Normal",
+    "konami_code": "On",
+    "lives": 3,
+    "rank": "Original",
+    "start_loop": 1,
+    "start_stage": 1,
+    "weapon_assist": "Off"
+  },
+  "display_name": "Parodius Da! Enhanced",
+  "features": [
+    "PLANNED Free Play only, one version (World), mirroring Vulcan Venture Enhanced",
+    "PLANNED Difficulty Easy/Normal (default)/Hard/Very Hard (native DIP)",
+    "PLANNED Start Stage 1-10 and Start Loop 1-2 (stock character/Auto-Manual select flow kept)",
+    "PLANNED Weapon Assist Off/Turbo Shot/Turbo Missile/Both, smart: turbo missile pauses while bell stock is non-empty",
+    "PLANNED Hitbox Normal/Small/Invincible (shield and green-bell form stay stock)",
+    "PLANNED Konami Code On (default)/Off, once per life: Missile, +2 Options capped per character, Shield",
+    "PLANNED Rank Original (default)/Low/Frozen",
+    "PLANNED Bell Stock Stock/1 Bomb/3 Bombs (first cut candidate if patch room is tight)",
+    "PLANNED Start/Pause, Lives, Bonus Life, Demo Sounds, 2P Controls Shared/Dual, Service Mode"
+  ],
+  "game": {
+    "publisher": "Konami",
+    "region": "World",
+    "title": "Parodius Da!",
+    "variant": "Parodius Da! (World, set 1) - proposed base version, Syl to confirm",
+    "year": 1990
+  },
+  "id": "jotego.jtparoda/parodius-da-enhanced",
+  "install_files": [
+    {
+      "source": "Assets/jtparoda/jotego.jtparoda/_enhanced/Parodius Da! Enhanced.json",
+      "destination": "Assets/jtparoda/jotego.jtparoda/_enhanced/Parodius Da! Enhanced.json",
+      "kind": "instance"
+    },
+    {
+      "source": "Assets/jtparoda/jotego.jtparoda/_enhanced/Parodius Da! Enhanced.mra",
+      "destination": "Assets/jtparoda/jotego.jtparoda/_enhanced/Parodius Da! Enhanced.mra",
+      "kind": "mra"
+    },
+    {
+      "source": "Presets/jotego.jtparoda/Interact/jtparoda/jotego.jtparoda/_enhanced/Parodius Da! Enhanced.json",
+      "destination": "Presets/jotego.jtparoda/Interact/jtparoda/jotego.jtparoda/_enhanced/Parodius Da! Enhanced.json",
+      "kind": "interact-preset"
+    }
+  ],
+  "known_issues": [
+    "Prototype: program hook patches pending analysis of Syl's parodius.zip; decoder stub validated 327680 checks.",
+    "Bit budget: Bell Stock Stock/3 Bombs, Rank Original/Low, Bonus Life two choices (20 usable DIP bits).",
+    "Settings changes restart; pause music keeps playing."
+  ],
+  "license": {
+    "note": "See collection NOTICE.md; upstream MRA provenance to confirm before publishing.",
+    "original_files": "MIT"
+  },
+  "provenance": [
+    {
+      "file": "README.md and DESIGN.md (this entry)",
+      "license": "MIT (original work)",
+      "origin": "Written for this collection from sources listed in DESIGN.md; no upstream file copied"
+    }
+  ],
+  "publication": {
+    "notes": "Draft prototype built 2027-01-01, unpublished, program patch hook sites pending; do not install yet.",
+    "sent_upstream": false,
+    "state": "unpublished"
+  },
+  "requires": {
+    "rom_sets": [
+      {
+        "note": "Proposed base set (World, set 1). User-supplied; filename references only.",
+        "setname": "parodius",
+        "zip": "parodius.zip"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "status": "draft",
+  "testing": {
+    "hardware": [],
+    "pending": [
+      "Syl confirms base version and Bell Stock / Rank menu shape.",
+      "Confirm platform id and stock menu from installed jtparoda package.",
+      "Once built: execute real patched bytes, then hardware pass per DESIGN.md section 6."
+    ],
+    "simulation": [
+      "Decoder stub executed over all DSW1/DSW2 combos: 327680 checks, 0 failures; default word FF,52,FF = stock."
+    ]
+  },
+  "title": "Parodius Da! Enhanced",
+  "type": "enhanced-mra"
+}
