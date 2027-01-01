@@ -1,0 +1,328 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/openfpga-enhanced/manifest.schema.json",
+  "title": "openFPGA Enhanced entry manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "title",
+    "display_name",
+    "type",
+    "status",
+    "publication",
+    "game",
+    "core",
+    "requires",
+    "features",
+    "known_issues",
+    "install_files",
+    "testing",
+    "credits",
+    "provenance",
+    "license"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9._-]+/[a-z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "enum": [
+        "enhanced-mra",
+        "qol-json",
+        "hybrid"
+      ]
+    },
+    "status": {
+      "enum": [
+        "planned",
+        "draft",
+        "hardware-retest",
+        "stable",
+        "archived"
+      ]
+    },
+    "publication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "sent_upstream"
+      ],
+      "properties": {
+        "state": {
+          "enum": [
+            "unpublished",
+            "published"
+          ]
+        },
+        "sent_upstream": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "game": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "variant",
+        "region"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "variant": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer"
+        },
+        "publisher": {
+          "type": "string"
+        }
+      }
+    },
+    "core": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "author",
+        "shortname",
+        "platform_id",
+        "tested_versions"
+      ],
+      "properties": {
+        "author": {
+          "type": "string"
+        },
+        "shortname": {
+          "type": "string"
+        },
+        "platform_id": {
+          "type": "string"
+        },
+        "tested_versions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "requires": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rom_sets"
+      ],
+      "properties": {
+        "rom_sets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "setname",
+              "zip"
+            ],
+            "properties": {
+              "setname": {
+                "type": "string"
+              },
+              "zip": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "controls": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "defaults": {
+      "type": "object"
+    },
+    "known_issues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "rom_included"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "mra",
+            "none"
+          ]
+        },
+        "mra": {
+          "type": "string"
+        },
+        "output_rom": {
+          "type": "string"
+        },
+        "rom_included": {
+          "const": false
+        }
+      }
+    },
+    "install_files": {
+      "type": "array",
+      "description": "Empty only for planned (design-only) entries; tools/validate.py enforces at least one file for every other status.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "destination",
+          "kind"
+        ],
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "instance",
+              "mra",
+              "interact-preset",
+              "input-preset"
+            ]
+          }
+        }
+      }
+    },
+    "testing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "simulation",
+        "hardware",
+        "pending"
+      ],
+      "properties": {
+        "simulation": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hardware": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pending": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "credits": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "role"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "file",
+          "origin",
+          "license"
+        ],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "origin": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "original_files"
+      ],
+      "properties": {
+        "original_files": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

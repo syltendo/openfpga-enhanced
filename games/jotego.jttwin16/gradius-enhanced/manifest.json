@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "id": "jotego.jttwin16/gradius-enhanced",
+  "title": "Gradius Enhanced",
+  "display_name": "Vulcan Venture Enhanced",
+  "type": "enhanced-mra",
+  "status": "hardware-retest",
+  "publication": {
+    "state": "unpublished",
+    "sent_upstream": false,
+    "notes": "Local scaffold entry only. Not released and not sent to Jotego. Rebuilt and installed on Syl's card for hardware retest."
+  },
+  "game": {
+    "title": "Gradius II",
+    "variant": "Vulcan Venture (new)",
+    "region": "World",
+    "year": 1988,
+    "publisher": "Konami"
+  },
+  "core": {
+    "author": "jotego",
+    "shortname": "jttwin16",
+    "platform_id": "jttwin16",
+    "tested_versions": []
+  },
+  "requires": {
+    "rom_sets": [
+      {
+        "setname": "vulcan",
+        "zip": "vulcan.zip",
+        "note": "User-supplied set; referenced by filename and CRC in the MRA only."
+      }
+    ]
+  },
+  "features": [
+    "Free Play only (no Coinage setting)",
+    "Konami Code On/Off, tolerant entry, once per life",
+    "Hitbox Normal/Small/Invincible",
+    "Weapon Assist Off/Turbo Shot/Turbo Missile/Both",
+    "Start Stage 1-8 and Start Loop 1-4",
+    "Start/Pause on Start (music keeps playing while paused)",
+    "Shot+Missile combo button; Power-Up never pulsed"
+  ],
+  "controls": {
+    "Y (left)": "Power-Up",
+    "B (bottom)": "Shot",
+    "A (right)": "Shot+Missile",
+    "Start": "Start/Pause"
+  },
+  "defaults": {
+    "coinage": "Free Play",
+    "konami_code": "On",
+    "difficulty": "Normal",
+    "start_stage": 1,
+    "start_loop": 1,
+    "weapon_assist": "Off",
+    "hitbox": "Normal",
+    "lives": 3
+  },
+  "known_issues": [
+    "Choice order follows DIP encodings; some lists are not in ideal ascending order.",
+    "Start Stage/Loop are persistent DIP settings in MRA form; preset marks them non-persistent - combined behaviour to confirm on hardware retest.",
+    "Hitbox shows Normal twice (unused fourth code treated as Normal).",
+    "Changing Weapon Assist, Hitbox or Konami Code restarts the game (DIP change); live settings would need core support.",
+    "Pause freezes the image but music keeps playing (patch-only limit).",
+    "No Input preset file in this entry yet; layout comes from MRA button definitions."
+  ],
+  "build": {
+    "method": "mra",
+    "mra": "Vulcan Venture Enhanced.mra",
+    "output_rom": "Assets/jttwin16/common/gradius2-enhanced-vulcan.rom",
+    "rom_included": false
+  },
+  "install_files": [
+    {
+      "source": "Assets/jttwin16/jotego.jttwin16/_alternatives/Vulcan Venture Enhanced.json",
+      "destination": "Assets/jttwin16/jotego.jttwin16/_alternatives/Vulcan Venture Enhanced.json",
+      "kind": "instance"
+    },
+    {
+      "source": "Assets/jttwin16/jotego.jttwin16/_alternatives/Vulcan Venture Enhanced.mra",
+      "destination": "Assets/jttwin16/jotego.jttwin16/_alternatives/Vulcan Venture Enhanced.mra",
+      "kind": "mra"
+    },
+    {
+      "source": "Presets/jotego.jttwin16/Interact/jttwin16/jotego.jttwin16/_alternatives/Vulcan Venture Enhanced.json",
+      "destination": "Presets/jotego.jttwin16/Interact/jttwin16/jotego.jttwin16/_alternatives/Vulcan Venture Enhanced.json",
+      "kind": "interact-preset"
+    }
+  ],
+  "testing": {
+    "simulation": [
+      "MRA assembled with mra-tools-c from the stock Vulcan Venture set; output byte-identical to the Enhanced ROM minus the 8-byte Pocket header (3,342,336 bytes).",
+      "Patch validated by executing the real patched bytes: 407,449 checks, 0 failures."
+    ],
+    "hardware": [
+      "Combo and turbo behaviour hardware-validated on Pocket in the earlier prototype."
+    ],
+    "pending": [
+      "Full QoL menu hardware pass with this exact package (installed on Syl's card for retest).",
+      "Confirm Start Stage/Loop reset behaviour (DIP persistence vs non-persistent preset).",
+      "Docked play and 2P Controls check."
+    ]
+  },
+  "credits": [
+    {
+      "name": "Jotego",
+      "role": "jttwin16 core (no core change needed)"
+    },
+    {
+      "name": "Syl (syltendo)",
+      "role": "Enhanced MRA, settings menu, documentation"
+    }
+  ],
+  "provenance": [
+    {
+      "file": "Vulcan Venture Enhanced.mra",
+      "origin": "Syl's enhanced-v1-mra-single package; structure based on the stock Vulcan Venture variant for jttwin16",
+      "license": "TO CONFIRM BEFORE PUBLISHING - check derivation from upstream Jotego MRA (GPL) vs original structure; patch bytes are modifications of the Konami program, no rights claimed"
+    },
+    {
+      "file": "Vulcan Venture Enhanced.json (instance and Interact preset)",
+      "origin": "Syl's card install, 2026-12-29",
+      "license": "MIT (original work)"
+    }
+  ],
+  "license": {
+    "original_files": "MIT",
+    "note": "See collection NOTICE.md; MRA provenance must be confirmed before publishing."
+  }
+}

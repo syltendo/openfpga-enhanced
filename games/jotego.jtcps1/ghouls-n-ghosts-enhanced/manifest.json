@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "id": "jotego.jtcps1/ghouls-n-ghosts-enhanced",
+  "title": "Ghouls'n Ghosts Enhanced",
+  "display_name": "Ghouls'n Ghosts Enhanced",
+  "type": "enhanced-mra",
+  "status": "planned",
+  "publication": {
+    "state": "unpublished",
+    "sent_upstream": false,
+    "notes": "Planned/prototype entry only: design documents, no install files, no MRA, nothing built, installed, published, or sent to Jotego. The 68000 DIP-decoder stub design was validated on synthetic bytes only; hook sites require Syl's own World set."
+  },
+  "game": {
+    "title": "Ghouls'n Ghosts",
+    "variant": "Curated: Ghouls'n Ghosts (World) as the recommended Enhanced base; Daimakaimura (Japan), Daimakaimura (Japan Resale Ver.), and Ghouls'n Ghosts (USA) stay stock - Japan Enhanced would be a second port of the same patch",
+    "region": "World (recommended base)",
+    "year": 1988,
+    "publisher": "Capcom"
+  },
+  "core": {
+    "author": "jotego",
+    "shortname": "jtcps1",
+    "platform_id": "jtcps1",
+    "tested_versions": []
+  },
+  "requires": {
+    "rom_sets": [
+      {
+        "setname": "ghouls",
+        "zip": "ghouls.zip",
+        "note": "Ghouls'n Ghosts (World), the recommended Enhanced base. User-supplied; needed locally before hook sites can be found."
+      },
+      {
+        "setname": "daimakai",
+        "zip": "daimakai.zip",
+        "note": "Daimakaimura (Japan); stock in the collection, possible second Enhanced port later. User-supplied."
+      },
+      {
+        "setname": "daimakair",
+        "zip": "daimakair.zip",
+        "note": "Daimakaimura (Japan Resale Ver.); stock, already has a native Starting Level DIP. User-supplied."
+      },
+      {
+        "setname": "ghoulsu",
+        "zip": "ghoulsu.zip",
+        "note": "Ghouls'n Ghosts (USA); stock, contains the debug mode this design takes as its feature template. User-supplied."
+      }
+    ]
+  },
+  "features": [
+    "PLANNED Free Play only (no Coinage setting), original title/attract flow kept, no bypass",
+    "PLANNED Difficulty: the game's native 8 levels as designed (manual default level 2); collapsing to Easy / Normal (default) / Hard / Very Hard by stub translation is an open decision for Syl",
+    "PLANNED Start Stage 1-6 and Start Loop 1-2 (new game only; continue does not re-seed the stage; checkpoint halves are not in the menu, spare bits could widen it later)",
+    "PLANNED Weapon Lance (default) / Dagger / Torch / Axe / Sword / Shield / Psycho Cannon, applied on new game and continue",
+    "PLANNED Armor Silver (default) / Gold / None, applied on each new life",
+    "PLANNED Invincibility Off (default) / On, designed to be live like the USA debug switch; falls, timer, and scripted deaths should still kill (to verify, not fabricated)",
+    "PLANNED Lives, Bonus Life, Allow Continue, Demo Sounds, Flip Screen, Freeze, and Service Mode kept as native settings",
+    "PLANNED patch-only Enhanced MRA on the stock jotego.jtcps1 core: repurposed Coin A/Coin B/Cabinet bits plus two unused bits carry the new settings inside the 24 DIP bits the core already delivers; no core change",
+    "PLANNED settings menu order: Difficulty, Start Stage, Start Loop, Weapon, Armor, Invincibility, Lives, Bonus Life, Allow Continue, Demo Sounds, Flip Screen, Freeze, Service Mode (no Coinage element: Free Play only)"
+  ],
+  "controls": {
+    "B (bottom)": "Attack (planned layout; confirm against the stock jtcps1 input preset before building)",
+    "A (right)": "Jump (planned layout; confirm against the stock jtcps1 input preset before building)",
+    "Start": "Start / continue (stock flow; no Pause claim - pause behaviour is not designed yet)"
+  },
+  "defaults": {
+    "coinage": "Free Play",
+    "difficulty": "Native level 2 (manual default)",
+    "start_stage": 1,
+    "start_loop": 1,
+    "weapon": "Lance",
+    "armor": "Silver",
+    "invincibility": "Off",
+    "lives": 3,
+    "bonus_life": "30K/60K/every 70K (stock)",
+    "service_mode": "Off"
+  },
+  "known_issues": [
+    "DECISIVE FINDING: the USA debug features are absent from the World and Japan programs, not gated by a DIP bit - there is no switch to flip, so an Enhanced variant needs new patch code. The USA set already contains the feature set behind an activation ritual no Pocket menu can express cleanly, and its easier balance makes it the least valuable Enhanced base.",
+    "BLOCKER - SYL'S ROM SET NEEDED FOR HOOKS: no hook addresses are claimed. DSW latch sites, coin/credit path, new-game init, continue, respawn, damage routine, stage/loop counters and their readers, weapon/armor state bytes, test-mode ROM check and checksum table, and verified padding for the stub all require disassembling Syl's own World set. Nothing was fetched.",
+    "Planned only: no MRA, instance JSON, or preset exists in this entry, so there is nothing to install from it.",
+    "World is the recommended base (English, standard checkpoints, middle difficulty); whether Enhanced sits beside stock World as a separate named variant (the Vulcan Venture precedent) is Syl's call.",
+    "Native scrambled fields (Difficulty, Bonus Life, Lives) list choices in raw-value order, so menu order is not sorted; whether Pocket preset generation honours the MiSTer values= fix is unverified.",
+    "Armor None and Psycho Cannon in loop 1 are debug-flavoured options; keeping or cutting them is Syl's call. Slow Motion from the USA debug set is not in the menu; a spare bit could carry it if wanted.",
+    "CPS1 test mode ROM check will likely report NG on a patched program unless the checksum table is found and updated or the check is patched; disclose in release notes if it stays NG.",
+    "Unverified: World Freeze bit does something; 2P alternating with Cabinet bits repurposed; attract/demo still cycles; DIP changes from the Pocket menu apply live or need reset (decides the Invincibility liveness claim).",
+    "Duplicate menu codes follow the DIP encoding (Start Stage '6' repeats, Weapon 'Lance' and Armor 'Silver' repeat)."
+  ],
+  "build": {
+    "method": "mra",
+    "mra": "Ghouls'n Ghosts Enhanced.mra (planned; does not exist yet)",
+    "output_rom": "Assets/jtcps1/common/ (planned Enhanced .rom; exact filename not chosen yet)",
+    "rom_included": false
+  },
+  "install_files": [],
+  "testing": {
+    "simulation": [
+      "68000 DIP-decoder stub (118 bytes, hand-encoded) executed as real bytes in a subset emulator over all 65,536 DSWA x DSWB combinations: defaults decode to stock, stage clamp and armor duplicate behave, loop/invincibility active-low bits behave. Synthetic bytes only - re-assemble with a real 68000 assembler and diff before embedding in any MRA."
+    ],
+    "hardware": [],
+    "pending": [
+      "Syl provides his World set (ghouls.zip) so the program can be disassembled and hook sites, counters, checksum handling, and stub padding found.",
+      "Decide Difficulty presentation (native 8 levels vs Easy/Normal/Hard/Very Hard), Armor None / Psycho Cannon in loop 1, and Slow Motion.",
+      "Verify World Freeze bit, 2P alternating with Cabinet bits repurposed, attract/demo, and live-vs-reset DIP behaviour.",
+      "Once built: sim-validate attract, Service Mode, coin-free start, gameplay, and sound, then a hardware pass per docs/testing-standards.md before any release claim."
+    ]
+  },
+  "credits": [
+    {
+      "name": "Jotego",
+      "role": "jtcps1 core (no core change needed in this design)"
+    },
+    {
+      "name": "Syl (syltendo)",
+      "role": "Planned Enhanced entry design and documentation"
+    }
+  ],
+  "provenance": [
+    {
+      "file": "README.md and DESIGN.md (this entry)",
+      "origin": "Written for openfpga-enhanced from the 2027-01-01 research prototype; no upstream file copied and no ROM fetched",
+      "license": "MIT (original work)"
+    },
+    {
+      "file": "Enhanced MRA, instance JSON, and Interact preset (planned, not present)",
+      "origin": "Would be generated from the stock jtcps1 variant structure (mame2mra plus overrides, not the stale local sample MRAs); provenance to confirm before publishing",
+      "license": "TO CONFIRM BEFORE PUBLISHING"
+    }
+  ],
+  "license": {
+    "original_files": "MIT",
+    "note": "See collection NOTICE.md; upstream core and MRA provenance must be confirmed before publishing."
+  }
+}

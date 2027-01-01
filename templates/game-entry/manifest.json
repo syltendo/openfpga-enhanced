@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "author.core/game-slug",
+  "title": "Game Enhanced",
+  "display_name": "Game Enhanced",
+  "type": "enhanced-mra",
+  "status": "draft",
+  "publication": {
+    "state": "unpublished",
+    "sent_upstream": false,
+    "notes": ""
+  },
+  "game": {
+    "title": "",
+    "variant": "",
+    "region": "",
+    "year": 1988,
+    "publisher": ""
+  },
+  "core": {
+    "author": "",
+    "shortname": "",
+    "platform_id": "",
+    "tested_versions": []
+  },
+  "requires": {
+    "rom_sets": [
+      {
+        "setname": "",
+        "zip": "",
+        "note": "User-supplied set; filename and CRC references only."
+      }
+    ]
+  },
+  "features": [],
+  "controls": {
+    "B (bottom)": "Shot"
+  },
+  "defaults": {},
+  "known_issues": [],
+  "build": {
+    "method": "mra",
+    "mra": "",
+    "output_rom": "Assets/<platform>/common/<game>.rom",
+    "rom_included": false
+  },
+  "install_files": [
+    {
+      "source": "Assets/<platform>/<author.core>/_alternatives/Game Enhanced.json",
+      "destination": "Assets/<platform>/<author.core>/_alternatives/Game Enhanced.json",
+      "kind": "instance"
+    }
+  ],
+  "testing": {
+    "simulation": [],
+    "hardware": [],
+    "pending": [
+      "Hardware pass: launch, attract with sound, defaults, controls, every setting, docked 2P if applicable."
+    ]
+  },
+  "credits": [
+    {
+      "name": "",
+      "role": "core author"
+    },
+    {
+      "name": "Syl (syltendo)",
+      "role": "entry"
+    }
+  ],
+  "provenance": [
+    {
+      "file": "",
+      "origin": "",
+      "license": "TO CONFIRM BEFORE PUBLISHING"
+    }
+  ],
+  "license": {
+    "original_files": "MIT",
+    "note": "See collection NOTICE.md."
+  }
+}

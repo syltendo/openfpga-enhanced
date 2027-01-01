@@ -1,0 +1,32 @@
+# ROMs and built game data — never commit these
+*.rom
+*.zip
+*.7z
+*.bin
+*.sav
+*.srm
+*.nvram
+common/
+**/common/
+
+# SD card state that must never ship
+Settings/
+Platforms/
+Cores/
+System/
+*.bak
+*.bak-*
+.Trashes/
+
+# Build output
+dist/
+build/
+*.log
+
+# Local scratch and backups
+backup-*/
+*-backup/
+.DS_Store
+__pycache__/
+*.pyc
+.venv/

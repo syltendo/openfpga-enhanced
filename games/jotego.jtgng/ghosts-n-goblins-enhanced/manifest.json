@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "id": "jotego.jtgng/ghosts-n-goblins-enhanced",
+  "title": "Ghosts'n Goblins Enhanced",
+  "display_name": "Ghosts'n Goblins Enhanced",
+  "type": "enhanced-mra",
+  "status": "planned",
+  "publication": {
+    "state": "unpublished",
+    "sent_upstream": false,
+    "notes": "Planned/prototype entry only: design documents, no install files, no MRA, nothing built, installed, published, or sent to Jotego. The 6809 stub design was validated on synthetic bytes only; per-set hook sites require Syl's own ROM sets."
+  },
+  "game": {
+    "title": "Ghosts'n Goblins",
+    "variant": "Curated: Ghosts'n Goblins (World set 1), Ghosts'n Goblins (US), Makaimura (Japan revision G) - one Enhanced variant per set, proposed",
+    "region": "World / US / Japan",
+    "year": 1985,
+    "publisher": "Capcom"
+  },
+  "core": {
+    "author": "jotego",
+    "shortname": "jtgng",
+    "platform_id": "jtgng",
+    "tested_versions": []
+  },
+  "requires": {
+    "rom_sets": [
+      {
+        "setname": "gng",
+        "zip": "gng.zip",
+        "note": "Parent set, Ghosts'n Goblins (World set 1). User-supplied; also supplies shared graphics/audio parts for the clones. Needed locally before hook sites can be found."
+      },
+      {
+        "setname": "gngt",
+        "zip": "gngt.zip",
+        "note": "Ghosts'n Goblins (US) clone; needs the parent gng set as well (merged or split). User-supplied."
+      },
+      {
+        "setname": "makaimurg",
+        "zip": "makaimurg.zip",
+        "note": "Makaimura (Japan revision G) clone; needs the parent gng set as well (merged or split). User-supplied."
+      }
+    ]
+  },
+  "features": [
+    "PLANNED Free Play only (no Coinage setting); continue always allowed at the stage reached, subject to verifying stock continue behaviour per set",
+    "PLANNED Difficulty Easy / Normal (default) / Hard / Very Hard",
+    "PLANNED Start Stage 1-6 and Final Boss, and Start Loop 1-4 (non-persistent in the Pocket preset; original title/attract flow kept, no bypass)",
+    "PLANNED Weapon Stock (default) / Lance / Dagger / Torch / Axe / Shield (Cross on Makaimura), applied on spawn; pickups during a life still work",
+    "PLANNED Armor Stock (default) / Always / No Armor",
+    "PLANNED Invincibility Off (default) / On; water and pits still kill",
+    "PLANNED Lives 3 (default) / 4 / 5 / 7 and Service Mode Off (default) / On",
+    "PLANNED patch-only Enhanced MRA on the stock jotego.jtgng core: the 16 existing DIP bits are redefined and every stock DIP read is sanitized by the program patch; no core change and no spare status bits",
+    "PLANNED settings menu order: Difficulty, Start Stage, Start Loop, Weapon, Armor, Invincibility, Lives, Service Mode (no Coinage element: Free Play only)"
+  ],
+  "controls": {
+    "B (bottom)": "Fire (planned layout; confirm against the stock jtgng input preset before building)",
+    "A (right)": "Jump (planned layout; confirm against the stock jtgng input preset before building)",
+    "Start": "Start / continue (stock flow; no Pause claim - pause behaviour is not designed yet)"
+  },
+  "defaults": {
+    "coinage": "Free Play",
+    "difficulty": "Normal",
+    "start_stage": 1,
+    "start_loop": 1,
+    "weapon": "Stock",
+    "armor": "Stock",
+    "invincibility": "Off",
+    "lives": 3,
+    "service_mode": "Off"
+  },
+  "known_issues": [
+    "BLOCKER - NO ROM SETS LOCALLY: no gng.zip, gngt.zip, or makaimurg.zip (or assembled jtgng .rom files from the SD card) was available for this prototype, so no hook sites are known. DIP-read sites, game-start/respawn init, armour-loss, game-over/continue hooks, free stub space in a fixed page, and the ROM-test skip for the US and Japan revision G sets all require disassembling Syl's own sets. Nothing was fetched.",
+    "Planned only: no MRA, instance JSON, or preset exists in this entry, so there is nothing to install from it. An unpatched 'Enhanced' MRA must never be emitted: it would feed the redefined DIP word to stock code.",
+    "The loop-counter RAM variable is unknown; Start Loop 2 is the meaningful case (true ending) and loops 3-4 are allocated but unverified.",
+    "The Makaimura revision G RAM map is assumed from the World/US cheat data, not verified; weapon value 4 is labelled Dagger (cheat.dat says 'Sword') and must be confirmed by sprite/behaviour.",
+    "Continue behaviour in Free Play, and whether revision G continues at the stage reached like the US set, is untested on the real program.",
+    "ROM checksum/test: only the World set 1 test-skip is known (Jotego's own config NOPs at CPU $607A); whether a patched US/revision G program fails a ROM checksum is open, and Service Mode ROM test may report nothing once skipped.",
+    "Stock DSW2 bit 7 is not a working invincibility switch on the curated sets (only the earliest Japanese revision implements it); the current Pocket 'Cheat' toggle for Makaimura revision G promises a switch that program ignores.",
+    "Open choices for Syl: Armor Always/No Armor enforcement point; Start Stage = Final Boss with Weapon = Stock/Lance (auto-give Shield/Cross vs stock gate); Weapon applied on respawn vs new game only; MRA switches byte order and Pocket preset merge behaviour vs the core interact (Block yellow flashes) need one check each.",
+    "Duplicate menu codes follow the DIP encoding (Start Stage '1' twice, Weapon/Armor 'Stock' repeats); there is no grey Default entry because all 16 bits are covered by real settings."
+  ],
+  "build": {
+    "method": "mra",
+    "mra": "Ghosts'n Goblins Enhanced.mra per curated set (planned; does not exist yet)",
+    "output_rom": "Assets/jtgng/common/ (planned Enhanced .rom per set; exact filenames not chosen yet)",
+    "rom_included": false
+  },
+  "install_files": [],
+  "testing": {
+    "simulation": [
+      "6809 stub payload (sanitize + decode, 120 bytes) assembled and executed as real bytes against a Python model for all 65,536 DIP words: 458,752 checks, 0 failures. Synthetic bytes only - no ROM set was involved."
+    ],
+    "hardware": [],
+    "pending": [
+      "Syl provides gng.zip plus gngt.zip and makaimurg.zip (parent + clones), or the assembled jtgng .rom files from the SD card, so hook sites, free space, and ROM-test handling can be found per set.",
+      "Identify the loop-counter RAM variable and verify the revision G RAM map and weapon value 4.",
+      "Test stock continue in Free Play and on revision G before deciding whether continue needs a game-over hook.",
+      "Confirm MRA switches byte order against a stock jtgng MRA and Pocket preset merge behaviour against the core interact on hardware.",
+      "Once built: sim-validate attract, Service Mode, coin-free start, gameplay, and sound, then a hardware pass per docs/testing-standards.md before any release claim."
+    ]
+  },
+  "credits": [
+    {
+      "name": "Jotego",
+      "role": "jtgng core (no core change needed in this design)"
+    },
+    {
+      "name": "Syl (syltendo)",
+      "role": "Planned Enhanced entry design and documentation"
+    }
+  ],
+  "provenance": [
+    {
+      "file": "README.md and DESIGN.md (this entry)",
+      "origin": "Written for openfpga-enhanced from the 2027-01-01 feasibility research; no upstream file copied and no ROM fetched",
+      "license": "MIT (original work)"
+    },
+    {
+      "file": "Enhanced MRA, instance JSON, and Interact preset per set (planned, not present)",
+      "origin": "Would be derived from the stock jtgng variant structure; provenance to confirm before publishing",
+      "license": "TO CONFIRM BEFORE PUBLISHING"
+    }
+  ],
+  "license": {
+    "original_files": "MIT",
+    "note": "See collection NOTICE.md; upstream core and MRA provenance must be confirmed before publishing."
+  }
+}

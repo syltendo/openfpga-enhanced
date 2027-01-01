@@ -1,0 +1,96 @@
+<misterromdescription>
+    <name>Vulcan Venture Enhanced</name>
+    <setname>vulcan</setname>
+    <rbf>jttwin16</rbf>
+    <year>1988</year>
+    <manufacturer>Konami</manufacturer>
+    <players>2</players>
+    <joystick>8-way</joystick>
+    <rotation>Horizontal</rotation>
+    <region>World</region>
+
+    <!-- Enhanced variant: existing DIP bits reinterpreted by the program patch.
+         No new DIP bits and no core change. The Enhanced variant is Free Play
+         only (no Coinage setting); bits 0-1 carry Konami Code On/Off.
+         Start/Pause toggles Pause in game (music keeps playing;
+         patch-only limit).
+         Defaults: Free Play, Konami Code On, Normal, Stage 1, Loop 1,
+         Weapon Assist Off, Hitbox Normal. -->
+    <switches default="FF,5A,0F,00,00,00,00,00">
+        <dip name="Hitbox" bits="2,3" ids="Normal,Invincible,Small,Normal"/>
+        <dip name="Konami Code" bits="0,1" ids="On,Off" values="3,2"/>
+        <dip name="Start Stage" bits="4,5,6" ids="8,7,6,5,4,3,2,1"/>
+        <dip name="Start Loop" bits="7,10" ids="2,1,4,3"/>
+        <dip name="Lives" bits="8,9" ids="7,4,3,2"/>
+        <dip name="Bonus Life" bits="11,12" ids="70K Only,20K Only,30K Every 80K,20K Every 70K"/>
+        <dip name="Difficulty" bits="13,14" ids="Very Hard,Hard,Normal,Easy"/>
+        <dip name="Demo Sounds" bits="15" ids="On,Off"/>
+        <dip name="Weapon Assist" bits="16,19" ids="Both,Turbo Missile,Turbo Shot,Off"/>
+        <dip name="2P Controls" bits="17" ids="Dual,Shared"/>
+        <dip name="Service Mode" bits="18" ids="On,Off"/>
+    </switches>
+
+    <buttons names="Power-Up,Shot,Shot+Missile,-,P1 Start/Pause,P2 Start/Pause,Coin,Pause" default="Y,B,A,X,Start,Select"/>
+
+    <rom index="1">
+        <part>00</part>
+    </rom>
+
+    <rom index="0" zip="vulcan.zip" md5="None">
+        <!-- maincpu 0x000000 -->
+        <interleave output="16">
+            <part name="785_w05.6n" crc="6e0e99cd" map="10"/>
+            <part name="785_w04.4n" crc="23ec74ca" map="01"/>
+        </interleave>
+        <interleave output="16">
+            <part name="785_w09.6r" crc="377e4f28" map="10"/>
+            <part name="785_w08.4r" crc="813d41ea" map="01"/>
+        </interleave>
+        <!-- sub 0x040000 -->
+        <interleave output="16">
+            <part name="785_p07.10n" crc="686d549d" map="10"/>
+            <part name="785_p06.8n" crc="70c94bee" map="01"/>
+        </interleave>
+        <interleave output="16">
+            <part name="785_p13.10s" crc="478fdb0a" map="10"/>
+            <part name="785_p12.8s" crc="38ea402a" map="01"/>
+        </interleave>
+        <part repeat="0x20000">FF</part>
+        <!-- gfxrom 0x0A0000 -->
+        <group width="32"><part name="785f15.p13" crc="5bd239ac" pattern="01"/><part name="785f17.p16" crc="4e7a7b82" pattern="01"/></group>
+        <group width="32"><part name="785f16.p15" crc="95c6b8a3" pattern="01"/><part name="785f18.p18" crc="3f604e9a" pattern="01"/></group>
+        <!-- fixed 0x2A0000 -->
+        <part name="785_h14.d8" crc="02f4b16f"/>
+        <part repeat="0x44000">FF</part>
+        <!-- audiocpu 0x2E8000 -->
+        <part name="785_g03.10a" crc="67a3b50d"/>
+        <!-- k007232 0x2F0000 -->
+        <part name="785_f01.5a" crc="a0d8d69e"/>
+        <!-- upd 0x310000 -->
+        <part name="785_f02.7c" crc="c39f5ca4"/>
+        <patch offset="0x001020">10 60 71 4E 71 4E 71 4E 71 4E</patch>
+        <patch offset="0x001226">03 00 00 0D</patch>
+        <patch offset="0x001a46">10 60 71 4E 71 4E 71 4E 71 4E</patch>
+        <patch offset="0x001f3a">00 33 8C 36 BD C8 DD 96</patch>
+        <patch offset="0x0031e4">03 00 00 1A</patch>
+        <patch offset="0x0068b2">03 00 00 10</patch>
+        <patch offset="0x006d2e">03 00 00 12</patch>
+        <patch offset="0x006dd6">03 00 00 12</patch>
+        <patch offset="0x0072a6">B9 4E 03 00 00 0E 71 4E 71 4E 71 4E 71 4E 71 4E 71 4E 71 4E 71 4E 71 4E 71 4E 71 4E 71 4E</patch>
+        <patch offset="0x007484">26 60 71 4E 71 4E 71 4E 71 4E</patch>
+        <patch offset="0x00f8ca">B9 4E 03 00 00 0C 71 4E</patch>
+        <patch offset="0x011ce0">B9 4E 03 00 00 0A</patch>
+        <patch offset="0x011cfc">B9 4E 03 00 08 0A</patch>
+        <patch offset="0x01b2df">4E 03 00 00 14</patch>
+        <patch offset="0x030a00">39 1C 0A 00 03 00 08 60 39 1C 0A 00 05 00 04 60 00 78 02 60 01 78 B9 4E 03 00 00 16 05 2F 39 1E 0A 00 19 00 39 1E 0A 00 19 00 05 42 07 08 00 00 04 66 C5 08 00 00 07 08 03 00 04 66 C5 08 01 00 05 4A 00 67 C6 00 06 08 05 00 10 67 06 08 06 00 0A 67 39 42 06 00 7C 00 00 60 C0 00 39 1E 06 00 7C 00 06 08 05 00 08 66 07 08 05 00 02 66 0C 60 06 08 06 00 0A 66 07 08 06 00 04 66 00 7E 0E 60 07 52 07 02 07 00 07 0C 05 00 02 66 00 7E 06 08 05 00 04 66 C7 08 05 00 06 08 06 00 04 66 C7 08 06 00 C7 13 06 00 7C 00 07 08 00 00 12 66 07 08 01 00 0C 66 07 08 02 00 06 66 C5 08 02 00 04 60 85 08 02 00 06 08 05 00 08 67 06 08 06 00 02 67 14 60 05 08 00 00 08 67 05 08 02 00 02 66 06 60 86 08 05 00 04 60 C6 08 05 00 06 08 06 00 14 66 05 08 01 00 08 67 05 08 02 00 02 66 06 60 86 08 06 00 16 60 C6 08 06 00 10 60 39 42 06 00 7C 00 06 08 06 00 04 66 86 08 05 00 1F 2A 75 4E</patch>
+        <patch offset="0x030c00">E7 48 00 C0 39 10 0A 00 13 00 39 10 0A 00 13 00 39 12 0A 00 11 00 39 12 0A 00 11 00 09 E4 01 02 01 00 09 E3 00 08 07 00 04 66 C1 08 00 00 00 46 08 E8 00 02 07 00 00 52 C0 13 06 00 19 04 C1 13 06 00 1B 04 DF 4C 03 00 75 4E</patch>
+        <patch offset="0x030d00">B9 4E 00 00 1A 14 E7 48 00 C0 39 10 06 00 4F 00 C0 13 06 00 7D 00 39 10 06 00 50 00 C0 13 06 00 7E 00 39 10 06 00 51 00 C0 13 06 00 7F 00 FC 13 0F 00 06 00 4F 00 39 00 04 00 06 00 50 00 39 02 F6 00 06 00 51 00 FC 13 01 00 06 00 39 00 FC 13 01 00 06 00 3A 00 FC 13 01 00 06 00 3E 00 FC 13 01 00 06 00 3F 00 39 42 06 00 4A 00 39 42 06 00 4B 00 DF 4C 03 00 75 4E</patch>
+        <patch offset="0x030e00">E7 48 00 C0 FC 13 F0 00 06 00 05 20 39 10 0A 00 11 00 00 02 FB 00 C0 13 06 00 06 20 39 10 0A 00 19 00 00 00 09 00 C0 13 06 00 07 20 DF 4C 03 00 75 4E</patch>
+        <patch offset="0x030f00">DE</patch>
+        <patch offset="0x031000">39 4A 06 00 48 00 00 67 36 00 39 08 02 00 06 00 7D 00 00 67 2A 00 39 08 03 00 06 00 7D 00 00 66 1E 00 7C 31 0C 00 10 00 7C 31 06 00 12 00 7C 31 08 00 14 00 7C 31 03 00 16 00 00 60 42 00 68 0C 0C 00 10 00 00 66 38 00 68 0C 06 00 12 00 00 66 2E 00 68 0C 08 00 14 00 00 66 24 00 68 0C 03 00 16 00 00 66 1A 00 7C 31 08 00 10 00 7C 31 05 00 12 00 7C 31 10 00 14 00 7C 31 06 00 16 00 B9 4E 00 00 42 6A 39 4A 06 00 48 00 00 67 7E 00 39 08 02 00 06 00 7D 00 00 67 72 00 39 08 03 00 06 00 7D 00 00 66 66 00 39 08 01 00 14 00 50 00 00 67 5A 00 39 3A 14 00 6C 00 45 0C 40 01 00 64 4C 00 39 3C 14 00 6E 00 46 0C 00 01 00 64 3E 00 45 0C 08 00 00 65 18 00 45 04 08 00 45 02 F8 01 F9 49 06 00 04 22 B4 00 00 00 01 00 00 50 46 0C 08 00 00 65 18 00 46 04 08 00 46 02 F8 01 F9 49 06 00 04 20 B4 00 00 00 01 00 00 60 75 4E</patch>
+        <patch offset="0x031200">39 4A 06 00 48 00 00 67 A6 00 39 08 02 00 06 00 7D 00 00 67 9A 00 39 08 03 00 06 00 7D 00 00 66 8E 00 96 0C 14 00 50 00 00 66 84 00 28 0C 80 00 19 00 00 66 7A 00 68 0C 18 00 14 00 00 66 70 00 68 0C 18 00 16 00 00 66 66 00 56 2A 6D 0C 0C 00 10 00 00 66 5A 00 6D 0C 06 00 12 00 00 66 50 00 6D 0C 08 00 14 00 00 66 46 00 6D 0C 03 00 16 00 00 66 3C 00 6D 04 04 00 1C 00 6D 04 01 00 1E 00 7C 3B 10 00 14 00 7C 3B 06 00 16 00 B9 4E 00 00 F0 6D 56 2A 6D 06 04 00 1C 00 6D 06 01 00 1E 00 7C 3B 08 00 14 00 7C 3B 03 00 16 00 75 4E F9 4E 00 00 F0 6D</patch>
+        <patch offset="0x031400">F9 4B 14 00 50 00 39 4A 06 00 48 00 00 67 98 00 39 08 03 00 06 00 7D 00 00 67 14 00 39 08 02 00 06 00 7D 00 00 66 80 00 15 02 FE 00 75 4E 39 08 02 00 06 00 7D 00 00 67 6E 00 39 08 04 00 06 00 29 04 00 66 5A 00 2D 08 00 00 00 00 00 67 1A 00 2D 08 07 00 1B 00 00 67 0A 00 15 02 FE 00 00 60 08 00 B9 4E 01 00 3E B3 2D 28 08 00 2D 2A 0C 00 84 06 00 00 00 0C 85 06 00 00 00 08 39 08 00 00 06 00 33 00 00 66 08 00 84 06 00 00 00 08 B9 4E 00 00 4A E0 00 64 08 00 B9 4E 01 00 3E B3 2D 02 FE 00 00 00 75 4E F9 4E 01 00 E4 B2</patch>
+        <patch offset="0x031600">E7 48 FE FC 39 10 06 00 53 00 39 80 06 00 4C 00 00 67 20 00 39 4A 06 00 77 00 00 67 0C 00 04 4A 00 67 02 02 00 60 12 00 04 4A 00 66 F8 01 00 60 08 00 04 4A 00 66 EE 01 39 4A 14 00 7E 00 00 67 14 00 39 12 06 00 83 00 81 09 C1 13 06 00 83 00 00 60 C0 01 39 4A 06 00 48 00 00 67 B6 01 39 0C 05 00 04 00 60 36 00 66 AA 01 39 08 07 00 14 00 50 00 00 67 9E 01 39 08 00 00 06 00 7D 00 00 66 92 01 39 10 06 00 83 00 00 09 00 66 86 01 39 10 06 00 82 00 06 12 01 46 01 C0 00 02 7F 00 39 4A 06 00 80 00 00 67 12 00 39 53 06 00 81 00 00 66 08 00 39 42 06 00 80 00 00 4A 00 67 62 01 80 08 04 00 00 4A 00 67 58 01 39 0C 08 00 06 00 80 00 00 65 0A 00 00 02 60 00 00 60 06 00 00 02 0F 00 00 4A 00 67 3A 01 41 42 39 12 06 00 80 00 F9 41 03 00 2A 18 30 14 00 10 02 B0 00 67 78 00 39 0C 08 00 06 00 80 00 00 65 0E 00 00 08 06 00 00 66 7E 00 00 60 38 00 00 12 02 C2 01 4A 00 67 2E 00 00 12 01 53 00 C2 01 4A 00 67 22 00 01 16 03 53 01 C6 03 4A 00 66 16 00 00 0C 0C 00 00 67 0E 00 00 0C 03 00 00 67 06 00 00 60 2A 00 39 4A 06 00 80 00 00 67 BA 00 41 42 39 12 06 00 80 00 41 53 F9 41 03 00 2A 18 30 14 00 10 02 B0 00 67 B0 00 00 60 9C 00 39 52 06 00 80 00 FC 13 B5 00 06 00 81 00 39 0C 0A 00 06 00 80 00 00 66 92 00 39 12 06 00 83 00 C1 09 C1 13 06 00 83 00 39 42 06 00 80 00 39 42 06 00 81 00 39 3F 06 00 28 04 40 42 39 10 06 00 01 04 08 E2 40 02 03 00 48 E5 F9 41 03 00 34 18 70 20 00 00 F9 49 14 00 50 00 90 4E F9 49 14 00 50 00 B9 4E 01 00 0E CC F9 49 14 00 50 00 B9 4E 01 00 0E CC F9 49 14 00 50 00 B9 4E 01 00 F2 CC 1F 30 79 B0 06 00 28 04 00 66 20 00 3C 3E 00 15 B9 4E 00 00 C4 15 00 60 12 00 00 60 0E 00 39 42 06 00 80 00 39 42 06 00 81 00 C6 13 06 00 82 00 DF 4C 3F 7F 75 4E 04 04 08 08 02 01 02 01 40 20 01 00 D6 C9 01 00 06 CA 01 00 34 CA 01 00 62 CA</patch>
+        <patch offset="0x031a00">E7 48 FE FF 39 10 0A 00 01 00 00 46 00 02 18 00 00 4A 00 67 C8 00 39 12 06 00 83 00 01 08 02 00 00 66 CA 00 C1 08 02 00 C1 13 06 00 83 00 39 4A 06 00 48 00 00 67 B6 00 39 0C 08 00 04 00 60 36 00 67 AA 00 B9 4E 00 00 7A 35 FC 13 01 00 0A 00 11 00 39 10 0A 00 01 00 00 02 18 00 00 0C 18 00 00 66 E8 FF FC 13 01 00 0A 00 11 00 39 10 0A 00 01 00 00 02 18 00 00 0C 18 00 00 67 E8 FF FC 13 01 00 0A 00 11 00 39 10 0A 00 01 00 00 02 18 00 00 0C 18 00 00 66 E8 FF 39 12 06 00 83 00 81 08 02 00 C1 13 06 00 83 00 39 10 06 00 53 00 39 80 06 00 4C 00 00 67 16 00 39 4A 06 00 77 00 00 67 0C 00 39 10 0A 00 05 00 00 60 08 00 39 10 0A 00 03 00 C0 13 06 00 82 00 00 60 18 00 39 12 06 00 83 00 81 08 02 00 C1 13 06 00 83 00 B9 4E 00 00 7A 35 DF 4C FF 7F 75 4E</patch>
+    </rom>
+</misterromdescription>
